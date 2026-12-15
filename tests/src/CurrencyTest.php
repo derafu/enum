@@ -116,6 +116,9 @@ final class CurrencyTest extends TestCase
             'USD big amount' => [Currency::USD, 1234567890.12, true],
             'USD big amount with 3 decimals' => [Currency::USD, 1234567890.123, false],
             'negative' => [Currency::USD, -1.15, true],
+            // The tolerance is a millionth of a cent: 1e-8.
+            'USD less than a millionth of a cent over' => [Currency::USD, 1 + 0.9e-8, true],
+            'USD more than a millionth of a cent over' => [Currency::USD, 1 + 1.1e-8, false],
         ];
     }
 
